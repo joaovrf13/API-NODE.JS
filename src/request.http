@@ -1,0 +1,35 @@
+### Criar usuário
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Jose Adriano",
+  "email": "adriano@example.com"
+}
+
+### Criar outro usuário
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Maria",
+  "email": "maria@example.com"
+}
+
+### Listar todos os usuários
+GET http://localhost:3000/users
+
+### Buscar usuário por ID
+GET http://localhost:3000/users/1
+
+### Atualizar usuário por ID
+PUT http://localhost:3000/users/1
+Content-Type: application/json
+
+{
+  "name": "Adriano Ferreira",
+  "email": "adriano.ferreira@example.com"
+}
+
+### Deletar usuário por ID
+DELETE http://localhost:3000/users/1
