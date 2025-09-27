@@ -19,11 +19,16 @@ class UserController {
   }
 
   // Cria um novo usuário
-  create(req, res) {
-    const userData = req.body; // Pega os dados enviados no corpo da requisição
-    const newUser = userService.create(userData); // Cria no service
-    res.status(201).json(newUser); // Retorna 201 (Created) e o usuário criado
+  async create(req, res) {
+  try {
+    const userData = req.body;
+    const newUser = await userService.create(userData); // usa await por boas práticas
+    return res.status(201).json(newUser);
+  } catch (error) {
+    return res.status(400).json({ mensagem: error.message }); // corrigido: "mensagem"
   }
+}
+
 
   // Atualiza um usuário existente
   update(req, res) {

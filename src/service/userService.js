@@ -15,6 +15,9 @@ class UserService {
 
   // Cria um novo usuário e adiciona no array
   create(userData) {
+    if(!userData.name){
+      throw new Error("O campo 'name' é obrigatorio.")
+    }
     const newUser = { id: idCounter++, ...userData }; // Cria objeto com ID + dados recebidos
     users.push(newUser); // Salva no "banco" em memória
     return newUser; // Retorna o usuário criado
